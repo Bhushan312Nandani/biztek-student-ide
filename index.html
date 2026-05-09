@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BizTek Challenge 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- JSZip for creating submission files -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    
+    <!-- Monaco Editor Loader -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+    
+    <style>
+      /* Custom scrollbar for VS Code look - WIDE for Mouse Holding */
+      ::-webkit-scrollbar {
+        width: 14px; 
+        height: 14px; /* Height for horizontal scrollbar */
+      }
+      ::-webkit-scrollbar-track {
+        background: #1e1e1e; 
+        border-left: 1px solid #2b2b2b;
+        border-top: 1px solid #2b2b2b;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #424242; 
+        border: 2px solid #1e1e1e; 
+        border-radius: 0px; /* Square for cleaner look */
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #5a5a5a; 
+      }
+      ::-webkit-scrollbar-corner {
+        background: #1e1e1e;
+      }
+      
+      /* Utility for containers that need explicit scrolling (Both X and Y) */
+      .custom-scrollbar {
+        overflow: auto; /* Changed from overflow-y: auto to allow horizontal scrolling */
+        scrollbar-width: auto; 
+        scrollbar-color: #424242 #1e1e1e;
+      }
+
+      body {
+        background-color: #1e1e1e;
+        color: #d4d4d4;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+      }
+      .monaco-editor {
+        padding-top: 8px;
+      }
+      /* Vertical writing mode for collapsed panel */
+      .writing-vertical {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+      }
+      /* Remove scrollbar from tabs */
+      .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+      }
+      .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "path": "https://aistudiocdn.com/path@^0.12.7",
+    "ws": "https://aistudiocdn.com/ws@^8.18.3",
+    "url": "https://aistudiocdn.com/url@^0.11.4",
+    "fs": "https://aistudiocdn.com/fs@^0.0.1-security",
+    "http": "https://aistudiocdn.com/http@^0.0.1-security",
+    "os": "https://aistudiocdn.com/os@^0.1.2",
+    "mongodb": "https://aistudiocdn.com/mongodb@^7.0.0",
+    "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.1.1",
+    "vite": "https://aistudiocdn.com/vite@^7.2.4",
+    "child_process": "https://aistudiocdn.com/child_process@^1.0.2"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

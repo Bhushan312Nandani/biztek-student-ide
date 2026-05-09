@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  runner-python:
+    container_name: runner-python
+    image: python:3.10
+    command: sleep infinity
+    restart: always
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    cpus: 0.5
+    mem_limit: 512m
+
+  runner-javascript:
+    container_name: runner-javascript
+    image: node:20
+    command: sleep infinity
+    restart: always
+    cpus: 0.5
+    mem_limit: 512m
+
+  runner-cpp:
+    container_name: runner-cpp
+    image: gcc:latest
+    command: sleep infinity
+    restart: always
+    cpus: 0.5
+    mem_limit: 512m
+
+  runner-c:
+    container_name: runner-c
+    image: gcc:latest
+    command: sleep infinity
+    restart: always
+    cpus: 0.5
+    mem_limit: 512m
+
+  runner-java:
+    container_name: runner-java
+    image: eclipse-temurin:17
+    command: sleep infinity
+    restart: always
+    cpus: 0.5
+    mem_limit: 512m
+
+  runner-php:
+    container_name: runner-php
+    image: php:8.2-cli
+    command: sleep infinity
+    restart: always
+    cpus: 0.5
+    mem_limit: 512m

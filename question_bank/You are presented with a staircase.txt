@@ -1,0 +1,232 @@
+You are presented with a staircase consisting of N steps, indexed from 0 to N-1. Each step i has an associated cost C_i which you incur upon landing on it. You begin at step 0, and your objective is to reach step N-1. From any step i, you can jump to any subsequent step j such that i < j <= i + K. Your task is to find the minimum total cost to reach step N-1. The cost of step 0 is included in the total cost.
+
+
+The problem you're describing can be viewed as a variation of the minimum path problem in a directed acyclic graph (DAG), where the nodes represent the steps and the edges represent the possible jumps you can make from one step to another. To solve this problem efficiently, we can use dynamic programming (DP).
+Problem Breakdown:
+
+
+Steps: The staircase consists of NNN steps (indexed from 0 to N−1N-1N−1).
+
+
+Costs: Each step iii has an associated cost CiC_iCi​, and the goal is to minimize the cost incurred by reaching step N−1N-1N−1.
+
+
+Jumps: From any step iii, you can jump to any subsequent step jjj where i<j≤i+Ki < j \leq i + Ki<j≤i+K, meaning you can jump from step iii to steps i+1,i+2,…,min⁡(i+K,N−1)i+1, i+2, \dots, \min(i+K, N-1)i+1,i+2,…,min(i+K,N−1).
+
+
+Approach (Dynamic Programming):
+Let’s define a DP array where dp[i] represents the minimum cost to reach step iii.
+Initialization:
+
+
+The cost to reach step 0 is simply the cost of step 0 itself:
+dp[0]=C0dp[0] = C_0dp[0]=C0​
+
+
+Recurrence Relation:
+For any step iii, the minimum cost to reach step iii can be calculated by considering all possible steps jjj you could jump from, where i<j≤i+Ki < j \leq i + Ki<j≤i+K:
+dp[i]=Ci+min⁡(dp[i−1],dp[i−2],…,dp[i−K])dp[i] = C_i + \min(dp[i-1], dp[i-2], \dots, dp[i-K])dp[i]=Ci​+min(dp[i−1],dp[i−2],…,dp[i−K])
+Thus, for each step iii, you consider all the previous steps jjj within the range of KKK steps that you could have jumped from, and take the minimum cost to get there.
+Final Answer:
+Once you’ve filled the DP table, the answer will be in dp[N-1], which represents the minimum cost to reach the last step.
+Code Implementation:
+def min_cost_to_reach_nth_step(N, K, costs):
+    # Initialize the dp array where dp[i] is the minimum cost to reach step i
+    dp = [float('inf')] * N
+    dp[0] = costs[0]  # The cost to start at step 0 is just the cost of step 0
+    
+    # Iterate through each step
+    for i in range(1, N):
+        # Check all possible previous steps we could have jumped from (i-1 to i-K)
+        for j in range(1, K+1):
+            if i - j >= 0:
+                dp[i] = min(dp[i], dp[i - j] + costs[i])
+
+    return dp[N-1]
+
+# Example usage:
+N = 5  # Number of steps
+K = 2  # Maximum jump distance
+costs = [10, 30, 40, 50, 20]  # Costs associated with each step
+
+print(min_cost_to_reach_nth_step(N, K, costs))  # Output: Minimum cost to reach step N-1
+
+Explanation of Code:
+
+
+dp Array: We initialize a dp array of size NNN, where each entry represents the minimum cost to reach that step.
+
+
+Inner Loop: For each step iii, we check all the previous jjj steps from where you could have jumped (i.e., i−ji - ji−j, where 1≤j≤K1 \leq j \leq K1≤j≤K). The cost to reach step iii is the minimum cost of the previous steps plus the cost of landing on step iii.
+
+
+Result: The minimum cost to reach the last step N−1N-1N−1 will be stored in dp[N-1].
+
+
+Time Complexity:
+The time complexity of this approach is O(N×K)O(N \times K)O(N×K), where:
+
+
+NNN is the number of steps.
+
+
+KKK is the maximum number of steps you can jump ahead.
+
+
+Space Complexity:
+The space complexity is O(N)O(N)O(N) due to the dp array.
+Example Walkthrough:
+Let’s walk through the provided example:
+
+
+Input:
+N=5N = 5N=5, K=2K = 2K=2, and costs = [10, 30, 40, 50, 20]
+
+
+Initialization:
+dp=[10,∞,∞,∞,∞]dp = [10, \infty, \infty, \infty, \infty]dp=[10,∞,∞,∞,∞] (cost to reach step 0 is 10).
+
+
+Iteration:
+
+
+For step 1: You can jump from step 0 (cost = 10 + 30 = 40). So, dp[1]=40dp[1] = 40dp[1]=40.
+
+
+For step 2: You can jump from step 1 (cost = 40 + 40 = 80) or from step 0 (cost = 10 + 40 = 50). So, dp[2]=50dp[2] = 50dp[2]=50.
+
+
+For step 3: You can jump from step 2 (cost = 50 + 50 = 100) or from step 1 (cost = 40 + 50 = 90). So, dp[3]=90dp[3] = 90dp[3]=90.
+
+
+For step 4: You can jump from step 3 (cost = 90 + 20 = 110) or from step 2 (cost = 50 + 20 = 70). So, dp[4]=70dp[4] = 70dp[4]=70.
+
+
+
+
+Final Answer: The minimum cost to reach step 4 (last step) is 70.
+
+
+
+
+
+Sample Input
+5 2 10 30 20 40 50
+Sample Output
+80
+
+
+
+
+
+Let’s walk through the sample input you've provided to compute the minimum cost to reach the last step using the dynamic programming approach.
+
+Problem Recap:
+
+N = 5 (number of steps)
+
+K = 2 (maximum jump distance)
+
+Costs = [10, 30, 20, 40, 50] (cost of each step)
+
+The task is to calculate the minimum total cost required to reach the last step (step 4 in this case) starting from step 0.
+
+Step-by-Step Computation:
+Step 1: Initialize DP Array
+
+We initialize the dp array where dp[i] will store the minimum cost to reach step i. We know that the cost to reach step 0 is just the cost of step 0 itself:
+
+dp[0] = costs[0] = 10
+
+For the other steps, we initially set them to infinity, indicating that they are not reachable yet:
+
+dp = [10, inf, inf, inf, inf]
+
+Step 2: Dynamic Programming Update
+
+We then proceed to fill in the DP table by considering jumps to each step within the range [i+1, i+K].
+
+For step 1 (i = 1):
+
+You can jump from step 0 (i.e., dp[1] = dp[0] + costs[1] = 10 + 30 = 40).
+
+So, dp[1] = 40.
+
+For step 2 (i = 2):
+
+You can jump from step 1: dp[2] = dp[1] + costs[2] = 40 + 20 = 60.
+
+You can also jump from step 0: dp[2] = min(dp[2], dp[0] + costs[2]) = min(60, 10 + 20) = 30.
+
+So, dp[2] = 30.
+
+For step 3 (i = 3):
+
+You can jump from step 2: dp[3] = dp[2] + costs[3] = 30 + 40 = 70.
+
+You can also jump from step 1: dp[3] = min(dp[3], dp[1] + costs[3]) = min(70, 40 + 40) = 70.
+
+So, dp[3] = 70.
+
+For step 4 (i = 4):
+
+You can jump from step 3: dp[4] = dp[3] + costs[4] = 70 + 50 = 120.
+
+You can also jump from step 2: dp[4] = min(dp[4], dp[2] + costs[4]) = min(120, 30 + 50) = 80.
+
+So, dp[4] = 80.
+
+Final DP Array:
+
+After processing all the steps, the final DP array is:
+
+dp = [10, 40, 30, 70, 80]
+
+Answer:
+
+The minimum cost to reach step 4 (the last step) is dp[4] = 80.
+
+Code Implementation:
+
+Here's the Python implementation of the solution for your sample input:
+
+def min_cost_to_reach_nth_step(N, K, costs):
+    # Initialize the dp array where dp[i] is the minimum cost to reach step i
+    dp = [float('inf')] * N
+    dp[0] = costs[0]  # The cost to start at step 0 is just the cost of step 0
+    
+    # Iterate through each step
+    for i in range(1, N):
+        # Check all possible previous steps we could have jumped from (i-1 to i-K)
+        for j in range(1, K+1):
+            if i - j >= 0:
+                dp[i] = min(dp[i], dp[i - j] + costs[i])
+
+    return dp[N-1]
+
+# Sample input
+N = 5  # Number of steps
+K = 2  # Maximum jump distance
+costs = [10, 30, 20, 40, 50]  # Costs associated with each step
+
+# Output the minimum cost to reach the last step
+print(min_cost_to_reach_nth_step(N, K, costs))  # Output: 80
+
+Explanation of Output:
+
+Sample Input: 5 2 10 30 20 40 50
+
+Sample Output: 80
+
+Thus, the minimum total cost to reach the last step, starting from step 0, is 80.
+
+Let me know if you need any further clarifications!
+
+
+
+
+
+
+
+
+

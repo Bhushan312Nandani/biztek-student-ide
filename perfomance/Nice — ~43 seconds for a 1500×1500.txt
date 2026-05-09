@@ -1,0 +1,17 @@
+Nice — ~43 seconds for a 1500×1500 multithreaded multiply is exactly in the right performance ballpark for pure-Java O(n³) computation.
+That means:
+
+✔ Your CPU threads are working
+✔ The Fork/Join implementation is correct
+✔ You’re hitting real heavy-compute territory
+
+(1500³ = 3.3 billion multiplications + additions)
+
+If you want it faster, or if you want something even heavier, here are options.
+
+
+
+
+Execution Timeout: Increased from 15 seconds to 60 seconds (1 minute). This gives Java/JVM and complex algorithms enough time to run.
+
+Output Buffer: Increased from 5MB to 500MB. This prevents the "maxBuffer length exceeded" error for large print outputs.

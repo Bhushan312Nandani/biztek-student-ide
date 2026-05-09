@@ -1,0 +1,5 @@
+{
+  "name": "final bit-tech with code works",
+  "description": "A competitive programming environment featuring a VS Code-style IDE, file management, local execution simulation, and a server dashboard for managing competitions via Gemini AI.",
+  "requestFramePermissions": []
+}

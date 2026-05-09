@@ -1,0 +1,95 @@
+[
+  {
+    "id": "q001",
+    "title": "Staircase Minimum Cost (Dynamic Programming)",
+    "description": "You are presented with a staircase consisting of N steps, indexed from 0 to N-1. Each step i has an associated cost C_i which you incur upon landing on it. You begin at step 0, and your objective is to reach step N-1.\n\nFrom any step i, you can jump to any subsequent step j such that i < j <= i + K.\n\nYour task is to find the minimum total cost to reach step N-1. The cost of step 0 is included in the total cost.",
+    "inputFormat": "The first line contains two integers N and K.\nThe second line contains N space-separated integers representing the cost of each step.",
+    "outputFormat": "A single integer: the minimum total cost to reach step N-1.",
+    "sampleInput": "5 2\n10 30 20 40 50",
+    "sampleOutput": "80",
+    "difficulty": "Medium",
+    "topic": "Dynamic Programming",
+    "hints": [
+      "Use a 1D dp array where dp[i] = minimum cost to reach step i",
+      "dp[0] = cost[0]; for i>0: dp[i] = cost[i] + min(dp[i-1], dp[i-2], ..., dp[i-K])"
+    ],
+    "solution_approach": "O(N*K) DP — for each step, check all reachable previous steps within K distance."
+  },
+  {
+    "id": "q002",
+    "title": "Matrix Multiplication (Heavy Compute)",
+    "description": "Given two square matrices A and B of size N×N, compute their product C = A × B.\n\nThis is a stress-test problem designed to measure raw computational performance. Your solution must handle large N values efficiently using multithreading or optimized algorithms.\n\nPerformance context:\n- 1500×1500 naive O(n³): ~38-43 seconds (Java, single-threaded per tile)\n- 1500×1500 Fork/Join multithreaded: ~38 seconds observed\n- Goal: complete within the time limit using available CPU cores.",
+    "inputFormat": "First line: integer N (matrix dimension).\nNext N lines: N space-separated integers (matrix A).\nNext N lines: N space-separated integers (matrix B).",
+    "outputFormat": "N lines, each containing N space-separated integers representing matrix C = A × B.",
+    "sampleInput": "2\n1 2\n3 4\n5 6\n7 8",
+    "sampleOutput": "19 22\n43 50",
+    "difficulty": "Hard",
+    "topic": "Linear Algebra / Performance",
+    "hints": [
+      "Use ForkJoinPool for multithreaded divide-and-conquer",
+      "Cache-blocking (tiling) can give 3-6x speedup over naive",
+      "Strassen algorithm: O(n^2.807) — 6x faster for large N"
+    ],
+    "performance_notes": {
+      "observed_runtime_ms": 38592,
+      "matrix_size": "1500x1500",
+      "operations": "3,375,000,000 MAC operations",
+      "hardware": "Multi-core CPU, pure Java, no SIMD",
+      "execution_timeout_ms": 60000,
+      "output_buffer_bytes": 524288000,
+      "optimization_options": [
+        "Blocked (tiled) multiply — 3-6x faster",
+        "Strassen algorithm — O(n^2.807)",
+        "GPU (JOCL/JCuda) — 50-200x faster"
+      ]
+    }
+  },
+  {
+    "id": "q003",
+    "title": "Two Sum",
+    "description": "Given an array of integers nums and an integer target, return the indices of the two numbers such that they add up to target.\n\nYou may assume that each input would have exactly one solution, and you may not use the same element twice.\n\nYou can return the answer in any order.",
+    "inputFormat": "First line: integer N (size of array) and target T.\nSecond line: N space-separated integers.",
+    "outputFormat": "Two space-separated integers: the 0-indexed positions of the two numbers.",
+    "sampleInput": "4 9\n2 7 11 15",
+    "sampleOutput": "0 1",
+    "difficulty": "Easy",
+    "topic": "Hash Map / Arrays",
+    "hints": [
+      "Use a hash map to store complement values",
+      "For each element x, check if (target - x) exists in the map"
+    ],
+    "solution_approach": "O(N) time, O(N) space — single pass with hash map."
+  },
+  {
+    "id": "q004",
+    "title": "Longest Common Subsequence",
+    "description": "Given two strings s1 and s2, find the length of their Longest Common Subsequence (LCS).\n\nA subsequence is a sequence that appears in the same relative order, but not necessarily contiguous.\n\nExample: LCS of 'ABCBDAB' and 'BDCABA' is 'BCBA' with length 4.",
+    "inputFormat": "First line: string s1\nSecond line: string s2",
+    "outputFormat": "A single integer: the length of the LCS.",
+    "sampleInput": "ABCBDAB\nBDCABA",
+    "sampleOutput": "4",
+    "difficulty": "Medium",
+    "topic": "Dynamic Programming / Strings",
+    "hints": [
+      "Build a 2D DP table dp[i][j] = LCS of s1[0..i] and s2[0..j]",
+      "If s1[i] == s2[j]: dp[i][j] = dp[i-1][j-1] + 1"
+    ],
+    "solution_approach": "O(M*N) DP where M and N are string lengths."
+  },
+  {
+    "id": "q005",
+    "title": "Balanced Parentheses Validator",
+    "description": "Given a string containing only '(', ')', '{', '}', '[' and ']', determine if the input string is valid.\n\nA string is valid if:\n1. Open brackets must be closed by the same type of bracket.\n2. Open brackets must be closed in the correct order.\n3. Every close bracket has a corresponding open bracket of the same type.",
+    "inputFormat": "A single string of bracket characters.",
+    "outputFormat": "Print 'YES' if valid, 'NO' if invalid.",
+    "sampleInput": "{[()]}",
+    "sampleOutput": "YES",
+    "difficulty": "Easy",
+    "topic": "Stack / Strings",
+    "hints": [
+      "Use a stack: push open brackets, pop and match on close brackets",
+      "At the end, the stack must be empty"
+    ],
+    "solution_approach": "O(N) time, O(N) space using a stack."
+  }
+]
