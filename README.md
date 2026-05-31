@@ -1,4 +1,8 @@
-# 🏆 BizTek Challenge — Competitive Programming IDE
+# 🏆 BizTek Student IDE — LAN Competitive Programming Platform
+
+**Solo end-to-end project** built for BizTek Challenge 2025 at Sukkur IBA University.
+
+> Open-sourced after successful deployment supporting 50+ concurrent users.
 
 > A full-stack, Docker-sandboxed, real-time competitive programming platform for local area network (LAN) events. Students write and execute code in a browser-based IDE while instructors manage the session from a secure admin dashboard.
 
